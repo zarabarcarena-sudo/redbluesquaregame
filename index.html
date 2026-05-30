@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Toggle</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0e0e0e;
+      font-family: 'DM Mono', monospace;
+      gap: 32px;
+    }
+
+    #square {
+      width: 160px;
+      height: 160px;
+      background: #e63946;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.25s ease, transform 0.1s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 40px rgba(230, 57, 70, 0.45);
+    }
+
+    #square.blue {
+      background: #3a86ff;
+      box-shadow: 0 0 40px rgba(58, 134, 255, 0.45);
+    }
+
+    #square:active {
+      transform: scale(0.94);
+    }
+
+    #label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #555;
+      transition: color 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="square"></div>
+  <span id="label">click to toggle</span>
+
+  <script>
+    const square = document.getElementById('square');
+    const label  = document.getElementById('label');
+
+    square.addEventListener('click', () => {
+      const isBlue = square.classList.toggle('blue');
+      label.textContent = isBlue ? 'blue — click to toggle' : 'red — click to toggle';
+    });
+  </script>
+
+</body>
+</html>
